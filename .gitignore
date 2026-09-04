@@ -1,0 +1,7 @@
+# Visual Studio / C#
+.vs/
+bin/
+obj/
+*.user
+*.suo
+.gradle/
