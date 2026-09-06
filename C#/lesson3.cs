@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Text;
 
+// Математические действия
+
 namespace C_
 {
     class lesson3

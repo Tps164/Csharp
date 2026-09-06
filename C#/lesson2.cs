@@ -2,6 +2,8 @@
 //using System.Collections.Generic;
 //using System.Text;
 
+//Переменные и типы данных
+
 //namespace C_
 //{
 //    class lesson2
