@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text;
+using System.Timers;
 
 namespace C_
 {
@@ -9,31 +10,91 @@ namespace C_
     {
         static void Main()
         {
-            Random random = new Random();
-            int[] students = new int[10];
+            // Генератор оценок и статистика (Массивы + Рандом + foreach + if)
 
-            float sum = 0;
+                Random random = new Random(); // класс Random
+            int[] students = new int[10]; // массив
 
+            float sum = 0; // для суммы
+
+            int badMarksCount = 0; // счетчик для подсчета двоек
+
+            // генерация внутри массива рандомно
             for (int i = 0; i < students.Length; i++)
             {
-                students[i] = random.Next(2, 6);
+                students[i] = random.Next(2, 6); // второе число работает по правило "до, не включая"
             }
 
+            // вывод массива
             foreach(int el in students)
             {
                 Console.WriteLine(el + " ");
+
+                if(el == 2)
+                {
+                    badMarksCount++; // если нашли двойку то увеличиваем счетчик
+                }
             }
             Console.WriteLine(); // перевод строки
 
+            // подсчет суммы
             foreach (short el in students)
             {
                 sum += el;
             }
 
-            float avarage = sum /= students.Length;
+            // подсчет ср. балла
+            float avarage = sum / students.Length;
             Console.WriteLine("Средний балл: " + avarage);
 
+            int maxMarks = students[0]; // первый эл-т максимальный
 
+            //for (int i = 0; i < students.Length; i++)
+            //{
+            //    if (students[i] > maxMarks)
+            //    {
+            //        maxMarks = students[i];
+            //    }i
+            //}
+
+            foreach (int el in students)
+            {
+                if(el > maxMarks)
+                {
+                    maxMarks = el; // нашли кого то больше - обновляем рекорд
+                }
+            }
+
+
+            Console.WriteLine("Колво двоек: " + badMarksCount);
+            Console.WriteLine("Макс оценка: " + maxMarks);
+
+
+
+            // Угадай число» (Циклы + Условия + Random)
+
+            int num = random.Next(1, 51);
+            int try1 = 0;
+
+            while (true)
+            {
+                int chooseNum = Convert.ToInt16(Console.ReadLine());
+                if (chooseNum < num)
+                {
+                    Console.WriteLine("Загаданное число больше!");
+                    try1++;
+                }
+                else if (chooseNum > num)
+                {
+                    Console.WriteLine("Загаданное число меньше");
+                    try1++;
+                }
+                else if (chooseNum == num)
+                {
+                    Console.WriteLine($"Загаданное число угадано, количество ваших попыток: {try1}");
+                    break;
+                }
+            }
         }
     }
 }
