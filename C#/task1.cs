@@ -12,7 +12,7 @@ namespace C_
         {
             // Генератор оценок и статистика (Массивы + Рандом + foreach + if)
 
-                Random random = new Random(); // класс Random
+            Random random = new Random(); // класс Random
             int[] students = new int[10]; // массив
 
             float sum = 0; // для суммы
@@ -94,6 +94,48 @@ namespace C_
                     Console.WriteLine($"Загаданное число угадано, количество ваших попыток: {try1}");
                     break;
                 }
+            }
+
+            int[,] matrix = new int(3, 3);
+
+            
+            matrix = random.Next(-10, 11);
+
+            int sum
+
+            for (int i = 0; i < matrix.GetLength; i++)
+            {
+                for (int j = 0; j < matrix.GetLength; i++)
+                {
+                    //Console.WtireLine(matrix[i]);
+                    if(i == j)
+                    {
+                        sum += matrix[i][j];
+                        Console.WtireLine("Сумма: " + sum);
+                    }
+
+                }
+            }
+
+            List<int> positives = new List<int>();
+
+            foreach(int el in matrix)
+            {
+                if(el > 0)
+                {
+                    positivesAdd(el);
+                }
+            }
+
+            foreach(int el in positives)
+            {
+                Console.WriteLine(el);
+
+            positives.Sort();
+
+            }foreach(int el in positives)
+            {
+                Console.WriteLine(el);
             }
         }
     }
