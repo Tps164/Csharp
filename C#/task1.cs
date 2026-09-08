@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
+using System.Diagnostics.Tracing;
+using System.Reflection.Metadata;
 using System.Text;
 using System.Timers;
 
@@ -96,22 +99,29 @@ namespace C_
                 }
             }
 
-            int[,] matrix = new int(3, 3);
+            // Анализ матриц и списков
 
-            
-            matrix = random.Next(-10, 11);
+            int[,] matrix = new int[3, 3];
 
-            int sum
-
-            for (int i = 0; i < matrix.GetLength; i++)
+            for (int i = 0; i < matrix.GetLength(0); i++) // .GetLength(0) — возвращает количество строк (высоту матрицы)
             {
-                for (int j = 0; j < matrix.GetLength; i++)
+                for(int j = 0; j < matrix.GetLength(1); j++) // .GetLength(1) — возвращает количество столбцов (ширину матрицы)
+                {
+                    matrix[i, j] = random.Next(-10, 11);
+                }
+            }
+
+            int sum_1 = 0;
+
+            for (int i = 0; i < matrix.GetLength(0); i++)
+            {
+                for (int j = 0; j < matrix.GetLength(1); j++)
                 {
                     //Console.WtireLine(matrix[i]);
                     if(i == j)
                     {
-                        sum += matrix[i][j];
-                        Console.WtireLine("Сумма: " + sum);
+                        sum += matrix[i, j];
+                        Console.WriteLine("Сумма: " + sum);
                     }
 
                 }
@@ -123,19 +133,153 @@ namespace C_
             {
                 if(el > 0)
                 {
-                    positivesAdd(el);
+                    positives.Add(el);
                 }
             }
 
             foreach(int el in positives)
             {
                 Console.WriteLine(el);
+            }
 
             positives.Sort();
-
-            }foreach(int el in positives)
+            
+            foreach(int el in positives)
             {
                 Console.WriteLine(el);
+            }
+
+            // Фильтр игровых рекордов
+
+            List<int> scores = new List<int>(); // объявляем список
+            // у списков длина называется .Count, а у массивов .Length
+
+            for (int i = 0; i < 10; i++)
+            {
+                scores.Add(random.Next(0, 1001));   
+            }
+
+            foreach(int el in scores)
+            {
+                Console.WriteLine("El: " + el);
+            }
+            
+            List<int> highScores = new List<int>();
+
+            foreach (int el in scores)
+            {
+                if (el >= 500)
+                {
+                    highScores.Add(el);
+                }
+            }
+
+            foreach (int el in highScores)
+            {
+                Console.WriteLine("El: " + el);
+            }
+
+            //Четные вправо, нечетные врозь (Списки + Фильтрация)
+
+            List<int> numbers = new List<int>();
+
+            for (int i = 0; i < 15; i++)
+            {
+                numbers.Add(random.Next(1, 101));
+            }
+
+            List<int> evens = new List<int>(); // для четных
+            List<int> odds = new List<int>(); // для нечетных
+
+            foreach(int el in numbers)
+            {
+                if (el % 2 == 0)
+                {
+                    evens.Add(el);
+                } else
+                {
+                    odds.Add(el);
+                }
+            }
+
+            //Чистка рядов (Списки + Удаление элементов)
+
+            List<string> words = new List<string> { "apple", "cat", "banana", "dog", "elephant", "car" };
+
+            for(int i = words.Count - 1; i >= 0; i--) 
+            {
+                if (words[i].Length <= 3) // если слово короткое
+                {
+                    words.RemoveAt(i); // удаляем его по индексу
+                }
+            }
+
+            foreach(string el in words)
+            {
+                Console.WriteLine($"El: {el}");
+            }
+
+            //Поиск дубликатов (Списки + Условия)
+
+            List<int> items = new List<int>();
+
+            for (int i = 0; i < 12; i++)
+            {
+                items.Add(random.Next(1, 5));
+            }
+
+            foreach (int el in items)
+            {
+                Console.WriteLine($"El: {el}");
+            }
+
+            int target = Convert.ToInt16(Console.ReadLine());
+
+            int count = 0;
+            foreach (int el in items)
+            {
+                if (el == target)
+                    count++;
+            }
+
+            Console.WriteLine($"Число {target} встретилось в списке {count} раз(а)");
+
+            //Экзаменационный билет №1.Задание по языку C# (Списки и Условия)
+
+            List<int> list = new List<int>();
+            
+            for(int i = 0; i < 20; i++)
+            {
+                list.Add(random.Next(-50, 50));
+            }
+
+            foreach(int el in list)
+            {
+                Console.Write(el + " ");
+            }
+
+            for(int i = list.Count - 1; i >= 0; i++)
+            {
+                if (list[i] < 0)
+                {
+                    list.RemoveAt(i);
+                }
+            }
+
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] % 3 == 0)
+                {
+                    list[i] = 0;
+                }
+            }
+
+            list.Sort();
+            list.Reverse();
+
+            foreach (int el in list)
+            {
+                Console.Write(el + " ");
             }
         }
     }
