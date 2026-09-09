@@ -8,7 +8,7 @@ namespace C_
 {
     class lesson3
     {
-        static void Main()
+        public static void lesson3Main()
         {
             Console.WriteLine("Введите число с плавающей точкой: ");
             //user_input = Convert.ToDouble(Console.ReadLine()); // принимает строку и конвертирует в тип double (тоже самое). В классе Convert не сущ ToFloat

@@ -1,0 +1,22 @@
+﻿using project;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+// файл для запуска (с точкой входа)
+
+namespace C_
+{
+
+    internal class Main1
+    {
+        static void Main()
+        {
+            //lesson1.lesson1Main();
+            //lesson2.lesson2Main();
+            //task1.task1Main(); // таски
+            lesson9.lesson9Main();
+        }
+
+    }
+}

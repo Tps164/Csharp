@@ -8,7 +8,7 @@ namespace C_
 {
     class lesson5
     {
-        static void Main()
+        public static void lesson5Main()
         {
             short user_input = Convert.ToInt16(Console.ReadLine());
 

@@ -11,7 +11,7 @@ namespace C_
 {
     internal class task1
     {
-        static void Main()
+        public static void task1Main()
         {
             // Генератор оценок и статистика (Массивы + Рандом + foreach + if)
 
@@ -284,48 +284,58 @@ namespace C_
 
             //Экзаменационный билет №2.Задание по языку C# (Списки, Циклы, Условия и Методы поиска)
 
-            list<int> list1 = new List<int>();
+            List<int> list1 = new List<int>();
 
-            for (int i = 0; i < 15, i++)
+            for (int i = 0; i < 15; i++) {
                 list1.Add(random.Next(1, 101));
-
-
-            foreach (int el in list1)
-                Console.WriteLine(list1 + " ");
-
-            int target = Convert.ToInt16(Console.ReadLine());
-
-            list<int> list2 = new List<int>();
-
-
-            int i1 = 0;
-            for(int i = 0; i < list1.Count; i++)
-            {
-                if (list1[i] == target)
-                {
-                    list1[i] == list2;
-                    i1 += 1;
-                }
-
-                if(i1 = 0)
-                {
-                    Console.WriteLine("Number not found");
-                }
-
-                int arr_1 = list1[0];
-
-                for (int j = 0; int j < ; int j++)
-                {
-                    if (list1[i] > arr_1)
-                    {
-                        arr_1 = list1[i];
-                    }
-                }
-
-                Console.WriteLine("Минимальный элемент: " + arr_1)
-                
-
             }
+
+            foreach (int el in list1) {
+                Console.WriteLine(el + " ");
+            }
+
+            int target_1 = Convert.ToInt16(Console.ReadLine());
+
+            // 1. Ищем индексы
+            List<int> list2 = new List<int>();
+            int i1 = 0;
+
+            for (int i = 0; i < list1.Count; i++)
+            {
+                if (list1[i] == target_1)
+                {
+                    list2.Add(i); // добавляем во второй список (list2)
+                    i1++;
+                }
+            }
+
+            // Проверяем, нашлось ли число
+            if (i1 == 0)
+            {
+                Console.WriteLine("Number not found");
+            }
+            else
+            {
+                Console.Write("Индексы найденных элементов: ");
+                foreach (int idx in list2)
+                {
+                    Console.Write(idx + " ");
+                }
+                Console.WriteLine();
+            }
+
+            // 2. Ищем минимальный элемент
+            int minValue = list1[0];
+
+            for (int i = 0; i < list1.Count; i++)
+            {
+                if (list1[i] < minValue) // ищем МЕНЬШЕ
+                {
+                    minValue = list1[i]; // обновляем минимум
+                }
+            }
+
+            Console.WriteLine("Минимальный элемент: " + minValue);
         }
     }
 }

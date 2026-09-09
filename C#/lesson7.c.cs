@@ -8,7 +8,7 @@ namespace C_
 {
     internal class lesson7
     {
-        static void Main()
+        public static void lesson7Main()
         {
             byte[] nums = new byte[5]; // выделяем память под массив
             nums[0] = 250; // в индекс 0 прописываем число 250

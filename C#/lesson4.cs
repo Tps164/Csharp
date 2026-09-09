@@ -8,7 +8,7 @@ namespace C_
 {
     class lesson4
     {
-        static void Main()
+        public static void lesson4Main()
         {
             int a = 5;
             bool isHasCar = false;

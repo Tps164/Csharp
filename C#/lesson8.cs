@@ -9,7 +9,7 @@ namespace C_
 {
     internal class lesson8
     {
-        static void Main()
+        public static void lesson8Main()
         {
             short[] nums1 = { 5, 6, 7, 8, 5, 3, 4 };
             short[,] nums2 = {
