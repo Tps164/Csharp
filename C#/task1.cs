@@ -281,6 +281,51 @@ namespace C_
             {
                 Console.Write(el + " ");
             }
+
+            //Экзаменационный билет №2.Задание по языку C# (Списки, Циклы, Условия и Методы поиска)
+
+            list<int> list1 = new List<int>();
+
+            for (int i = 0; i < 15, i++)
+                list1.Add(random.Next(1, 101));
+
+
+            foreach (int el in list1)
+                Console.WriteLine(list1 + " ");
+
+            int target = Convert.ToInt16(Console.ReadLine());
+
+            list<int> list2 = new List<int>();
+
+
+            int i1 = 0;
+            for(int i = 0; i < list1.Count; i++)
+            {
+                if (list1[i] == target)
+                {
+                    list1[i] == list2;
+                    i1 += 1;
+                }
+
+                if(i1 = 0)
+                {
+                    Console.WriteLine("Number not found");
+                }
+
+                int arr_1 = list1[0];
+
+                for (int j = 0; int j < ; int j++)
+                {
+                    if (list1[i] > arr_1)
+                    {
+                        arr_1 = list1[i];
+                    }
+                }
+
+                Console.WriteLine("Минимальный элемент: " + arr_1)
+                
+
+            }
         }
     }
 }
