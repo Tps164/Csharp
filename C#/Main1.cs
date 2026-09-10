@@ -16,7 +16,8 @@ namespace C_
             //lesson2.lesson2Main();
             //task1.task1Main(); // таски
             //lesson9.lesson9Main();
-            lesson10.lesson10Main();
+            //lesson10.lesson10Main();
+            lesson11.lesson11Main();
         }
 
     }
