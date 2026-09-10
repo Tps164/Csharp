@@ -2,6 +2,10 @@
 using System.Collections.Generic;
 using System.Text;
 
+// работа с файлами и строками
+
+using System.IO;
+
 namespace C_
 {
     internal class lesson10
@@ -20,21 +24,46 @@ namespace C_
 
             // функции для строк
 
-            word = String.Concat(word, "!!"); // String.Concat - для добавления к строке подстроку
-            Console.WriteLine(word);
+            //word = String.Concat(word, "!!"); // String.Concat - для добавления к строке подстроку
+            //Console.WriteLine(word);
 
-            //word == 
-            Console.WriteLine(String.Compare(word, "Hello")); // для сравнения длины строк
-            // показывает скоко символов осталось (1, -1, 0)
+            ////word == 
+            //Console.WriteLine(String.Compare(word, "Hello")); // для сравнения длины строк
+            //// показывает скоко символов осталось (1, -1, 0)
 
-            string people = "Alex, Bob, Jhon";
-            // чтобы разбить строку по определенному символу
-            string[] names = people.Split(new char[] {','});
-            foreach(string el in names)
-                Console.WriteLine(el);
+            //string people = "Alex, Bob, Jhon";
+            //// чтобы разбить строку по определенному символу
+            //string[] names = people.Split(new char[] {','});
+            //foreach(string el in names)
+            //    Console.WriteLine(el);
 
-            people = String.Join(" ", names);
+            //people = String.Join(" ", names); // разделяет строку на определенные символы(в нашем случае пробел)
+            //Console.WriteLine(people);
 
+            Console.WriteLine(word.Trim); // удаляет все пробелы
+
+            Console.WriteLine(word.Substring(0, word.Length - 1)); // удалит последний знак строки
+
+            Console.WriteLine(word.Tolower) // к вернему регистру
+            
+            // 
+            using() // изолируем код
+            {
+                // строка которую мы будем записывать внутрь файла
+                Console.WriteLine("Введите текст: ");
+                string text = Console.ReadLine();
+                using (FileStream stream = new FileStream("info.txt", FoleMode.OpenOrCreate)) // название файла если не будет файла то он будет создан // название файла и режим открытия   
+                {
+                    // теперь нужно переводить в байты, чтобы помещать в файлы 
+                    byte[] array = System.Text,Encoding.Default.GetBytes(text); // наша текстовая строка и мы ее переобразуем в массив byte
+
+                    stream.Write(array, 0, array.Length); // (<указываем массив>, <сколько эл-в будем пропускать>, <до какого эл-та мы будем записывать>
+                }
+            } // будет создан файл info.txt 
+
+            using (FileStream stream1 = File.OpenRead("info.txt"))
+                byte[] array = new byte[stream1.Length];
+            
         }
     }
 }
