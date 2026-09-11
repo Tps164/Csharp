@@ -4,6 +4,7 @@ using System.Text;
 
 // Конструкторы классов. Модификатор static
 // модификаторы доступа: private, public, protected
+// Указатель «this» в классах
 
 namespace C_
 {
@@ -26,10 +27,10 @@ namespace C_
         // Конструкторы классов. Модификатор static
         
         // конструкторы
-        public Robot(string _name, int _weight, byte[] _coordinates)
+        public Robot(string name, int weight, byte[] coordinates)
         {
             Console.WriteLine("Object has been created");
-            setValues(_name, _weight, _coordinates);
+            this.setValues(name, weight, coordinates); // this.setValues - (обращаемся к методу который принадлежит конкретно к этому классу)
             count++;
         }
 
@@ -41,10 +42,10 @@ namespace C_
         // внутри класса можно создавать сколько угодно конструкторов
         // чтобы они отличались по функционалу, нужно указывать что каждый новый наш конструктор должен давать новое количество параметров,
 
-        public Robot(string _name)
+        public Robot(string name)
         {
             Console.WriteLine("Object has been created");
-            name = _name;
+            this.name = name;
             count++;
         }
 
@@ -59,17 +60,17 @@ namespace C_
         // статическая переменная
         //public static int count;
 
-        public void setValues(string _name, int _weight, byte[] _coordinates)
-        {
-            name = _name;
-            weight = _weight;
-            coordinates = _coordinates;
-        }
+        public void setValues(string name, int weight, byte[] coordinates)
+        {   // this
+            this.name = name; // обращаемся именно к полям, которые принадлежат к этому классу, и внутрь этих полей мы устанавливаем параметры
+            this.weight = weight;
+            this.coordinates = coordinates;
+        } 
 
         public void PrintValues()
         {
-            Console.WriteLine(name + "weight: " + weight + "Coordinates:");
-            foreach(byte el in coordinates)
+            Console.WriteLine(this.name + "weight: " + this.weight + "Coordinates:");
+            foreach(byte el in this.coordinates)
             {
                 Console.WriteLine(el);
             }
@@ -78,9 +79,10 @@ namespace C_
         // внутри классов мы можем создавать поля, так и различные методы,
         // (обычно поля прописывают с модификатором доступа private, ну а взаимодействие с ними осуществляется через методы)
 
+        // к статическому методу или классу, нельзя присвоить this (потому что static принадлежат к классу в целом, а не объектам)  
         public static void Print() // статический метод
         {
-            Console.WriteLine("Count is: " + count);
+            Console.WriteLine("Count is: " + count); 
         } // также переменная static созданная в классе, не создается заново по ходу выполения программы,
           // и ее значения не стирается до завершения программы
 

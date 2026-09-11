@@ -28,7 +28,7 @@ namespace C_
             //killer.coordinates = new byte[] { 0, 0, 10 };
             //killer.name = "Killer";
 
-            Robot killer = new Robot("Bot");
+            Robot Killer = new Robot("Bot");
 
             // static
             //Robot.count = 5;
