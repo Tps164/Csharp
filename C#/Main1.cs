@@ -1,5 +1,4 @@
-﻿using C_.Animal;
-using C_.War;
+﻿using C_.War;
 using project;
 using System;
 using System.Collections.Generic;
@@ -22,7 +21,8 @@ namespace C_
             //lesson11.lesson11Main();
             //lesson12.lesson12Main();
             //task2.task2Main();
-            task3.task3Main();
+            //task3.task3Main();
+            task4.task4Main();
         }
 
     }
