@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace C_
+namespace C_.War
 {
     internal class Character
     {
