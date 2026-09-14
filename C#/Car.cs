@@ -28,6 +28,14 @@ namespace C_
             }
         }
 
-        //public Drive(int distense)
+        public void Drive(int distense)
+        {
+            this.mileage =+ distense;
+        }
+
+        public void ShowCarInfo()
+        {
+            Console.WriteLine($"Марка: {this.brand}, Скорость: {speed}, Пробег: {this.mileage}\n");
+        }
     }
 }   

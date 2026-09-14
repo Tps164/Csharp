@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Text;
 
-<<<<<<< HEAD
 //Создания классов. Введения в C# ООП
 
 namespace C_
@@ -32,42 +31,42 @@ namespace C_
              * 
              */
         }
-    } 
-=======
-// Создание классов и объектов
+    }
 
-namespace C_
-{
-    internal class lesson12
+    // Создание классов и объектов
+
+    namespace C_
     {
-        public static void lesson12Main()
+        internal class lesson12
         {
-            // ООП
+            public static void lesson12Main()
+            {
+                // ООП
 
-            // конструкторы
-            Robot bot = new Robot("bot", 800, new byte[] { 0, 0, 0 }); // объект на основе класса Robot
-            bot.PrintValues();
-            //bot.name = "bot";
-            //bot.weight = 800;
-            //bot.coordinates = new byte[] {0,0,0};
+                // конструкторы
+                Robot bot = new Robot("bot", 800, new byte[] { 0, 0, 0 }); // объект на основе класса Robot
+                bot.PrintValues();
+                //bot.name = "bot";
+                //bot.weight = 800;
+                //bot.coordinates = new byte[] {0,0,0};
 
-            //Console.WriteLine(bot.name + " weigth: " + bot.weight);
+                //Console.WriteLine(bot.name + " weigth: " + bot.weight);
 
-            Robot killer = new Robot();
-            killer.setValues("Killer", 1000, new byte[] { 0, 0, 10 });
-            killer.PrintValues();
-            //killer.weight = 1000;
-            //killer.coordinates = new byte[] { 0, 0, 10 };
-            //killer.name = "Killer";
+                Robot killer = new Robot();
+                killer.setValues("Killer", 1000, new byte[] { 0, 0, 10 });
+                killer.PrintValues();
+                //killer.weight = 1000;
+                //killer.coordinates = new byte[] { 0, 0, 10 };
+                //killer.name = "Killer";
 
-            Robot Killer = new Robot("Bot");
+                Robot Killer = new Robot("Bot");
 
-            // static
-            //Robot.count = 5;
-            //Math.PI;
+                // static
+                //Robot.count = 5;
+                //Math.PI;
 
-            Robot.Print(); // статический метод
+                Robot.Print(); // статический метод
+            }
         }
     }
->>>>>>> ed1dbae5b5286170d6543fbc033acd561662614d
 }

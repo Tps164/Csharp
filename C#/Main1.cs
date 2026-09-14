@@ -22,7 +22,9 @@ namespace C_
             //lesson12.lesson12Main();
             //task2.task2Main();
             //task3.task3Main();
-            task4.task4Main();
+            //task4.task4Main();
+            task7.task7Main();
+            
         }
 
     }
