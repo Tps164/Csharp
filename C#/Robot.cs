@@ -1,0 +1,92 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+// Конструкторы классов. Модификатор static
+// модификаторы доступа: private, public, protected
+// Указатель «this» в классах
+
+namespace C_
+{
+    internal class Robot
+    {
+        // модификаторы доступа: private, public, protected
+
+        // pablic - переменная доступна везде
+        // private - 
+        // protected - внутри класса и в классах наследников
+        // private - доступен только внутри этого класса
+
+        // static
+        private static int count;
+
+        private string name;
+        private int weight;
+        private byte[] coordinates;
+
+        // Конструкторы классов. Модификатор static
+        
+        // конструкторы
+        public Robot(string name, int weight, byte[] coordinates)
+        {
+            Console.WriteLine("Object has been created");
+            this.setValues(name, weight, coordinates); // this.setValues - (обращаемся к методу который принадлежит конкретно к этому классу)
+            count++;
+        }
+
+        public Robot() {
+            count++;
+        }
+        // конструкторы срабатывают при создании объекта
+        // в конструктор мы можем передавать определенные параметры, или можем вообще ничего не передавать
+        // внутри класса можно создавать сколько угодно конструкторов
+        // чтобы они отличались по функционалу, нужно указывать что каждый новый наш конструктор должен давать новое количество параметров,
+
+        public Robot(string name)
+        {
+            Console.WriteLine("Object has been created");
+            this.name = name;
+            count++;
+        }
+
+        // static
+
+        // когда мы создаем статическое поле, это означает то что,
+        // мы имеем к нему доступ, сразу же через название класса
+
+        // не нужно предварительно создавать объект, мы можем прописать название класса,
+        // и через точку обратиться к этому полю
+
+        // статическая переменная
+        //public static int count;
+
+        public void setValues(string name, int weight, byte[] coordinates)
+        {   // this
+            this.name = name; // обращаемся именно к полям, которые принадлежат к этому классу, и внутрь этих полей мы устанавливаем параметры
+            this.weight = weight;
+            this.coordinates = coordinates;
+        } 
+
+        public void PrintValues()
+        {
+            Console.WriteLine(this.name + "weight: " + this.weight + "Coordinates:");
+            foreach(byte el in this.coordinates)
+            {
+                Console.WriteLine(el);
+            }
+        }
+
+        // внутри классов мы можем создавать поля, так и различные методы,
+        // (обычно поля прописывают с модификатором доступа private, ну а взаимодействие с ними осуществляется через методы)
+
+        // к статическому методу или классу, нельзя присвоить this (потому что static принадлежат к классу в целом, а не объектам)  
+        public static void Print() // статический метод
+        {
+            Console.WriteLine("Count is: " + count); 
+        } // также переменная static созданная в классе, не создается заново по ходу выполения программы,
+          // и ее значения не стирается до завершения программы
+
+        // static говорит о том что, метод/поле принадлежит к классу в целом,
+        // мы можем к всему этому обратиться через название самого класса
+    }
+}
