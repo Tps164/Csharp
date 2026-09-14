@@ -23,8 +23,9 @@ namespace C_
             //task2.task2Main();
             //task3.task3Main();
             //task4.task4Main();
-            task7.task7Main();
-            
+            //task7.task7Main();
+
+            task8.task8Main();
         }
 
     }
