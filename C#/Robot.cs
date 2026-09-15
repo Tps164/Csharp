@@ -95,6 +95,10 @@ namespace C_
         // статическая переменная
         //public static int count;
 
+        // protected - доступна в классе где была создана, а также в классах наследниках
+
+        protected string surname;
+
         public void setValues(string name, int weight, byte[] coordinates)
         {   // this
             this.name = name; // обращаемся именно к полям, которые принадлежат к этому классу, и внутрь этих полей мы устанавливаем параметры

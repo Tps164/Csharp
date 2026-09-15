@@ -52,12 +52,15 @@ using System.Text;
 
                 //Console.WriteLine(bot.name + " weigth: " + bot.weight);
 
-                Robot killer = new Robot();
-                killer.setValues("Killer", 1000, new byte[] { 0, 0, 10 });
-                killer.PrintValues();
+                Killer killer = new Killer("Killer", 1000, new byte[] { 0, 0, 10 }, 100); // вся установка происходит в класс наследника
+                //killer.PrintValues();
+                killer.Lazer();
+
                 //killer.weight = 1000;
                 //killer.coordinates = new byte[] { 0, 0, 10 };
                 //killer.name = "Killer";
+
+                //bot.surname = "sds"; // модификатор доступа protected
 
                 Robot bot1 = new Robot("Bot");
                 bot1.Weigth = -100;
