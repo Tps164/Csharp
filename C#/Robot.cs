@@ -1,10 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
 
 // Конструкторы классов. Модификатор static
 // модификаторы доступа: private, public, protected
 // Указатель «this» в классах
+
+//Аксессоры «get» и «set»
 
 namespace C_
 {
@@ -24,8 +27,40 @@ namespace C_
         private int weight;
         private byte[] coordinates;
 
+        // Аксессоры
+        /*
+         * Если необходимо контролировать установку или получение данных из определенного поля,
+         * то наилучшим вариантом, это будет, создание определенных аксессоров,
+         * в таком случае вы при установке/получении данных можете прописать доп код,
+         * и обрабатывать те данные, которые поступают от пользователя или выполнять какой то
+         * доп функционал, перед тем как отдать результат пользователю (все будет прописано в одной конструкции)
+         */
+
+        public int Weigth
+        {
+            get
+            {
+                Console.Write("Результат: ");
+                return this.weight;
+            }
+            set
+            {
+                if (value < 1)
+                    this.weight = 1;
+                else if (value > 5000)
+                    this.weight = 5000;
+                else
+                    this.weight = value; // value - устанавливаем значение которое вводит пользователь
+            }
+        }
+
+        public int Width
+        {
+            private get; set; // геттер закрыт для общего использования
+        }
+
         // Конструкторы классов. Модификатор static
-        
+
         // конструкторы
         public Robot(string name, int weight, byte[] coordinates)
         {
