@@ -9,6 +9,8 @@ using System.Text;
 
 //Аксессоры «get» и «set»
 
+// Виртуальные методы
+
 namespace C_
 {
     internal class Robot
@@ -36,7 +38,8 @@ namespace C_
          * доп функционал, перед тем как отдать результат пользователю (все будет прописано в одной конструкции)
          */
 
-        public string Name() { get {
+        // аксессор для name
+        public string Name { get {
             return name;
         }
             private set {} 
@@ -110,9 +113,13 @@ namespace C_
             this.name = name; // обращаемся именно к полям, которые принадлежат к этому классу, и внутрь этих полей мы устанавливаем параметры
             this.weight = weight;
             this.coordinates = coordinates;
-        } 
+        }
 
-        public void PrintValues()
+        // Виртуальные методы 
+        // после модификатора доступа пишем virtual
+        // можем переписывать функционал метода в классе наследника
+
+        public virtual void PrintValues()
         {
             Console.WriteLine(this.name + "weight: " + this.weight + "Coordinates:");
             foreach(byte el in this.coordinates)
