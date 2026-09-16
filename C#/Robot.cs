@@ -36,6 +36,12 @@ namespace C_
          * доп функционал, перед тем как отдать результат пользователю (все будет прописано в одной конструкции)
          */
 
+        public string Name() { get {
+            return name;
+        }
+            private set {} 
+        }
+
         public int Weigth
         {
             get

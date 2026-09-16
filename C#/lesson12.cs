@@ -74,6 +74,21 @@ using System.Text;
                 //Math.PI;
 
                 Robot.Print(); // статический метод
+
+                List<Robot> robots = new List<Robot>(); // лист
+
+                robots.Add(new Robot("Alex", 400, new byte[] { 0, 0, 10 })); // элементы
+                robots.Add(new Robot("Bob", 800, new byte[] { 0, 110, 10 }));
+                robots.Add(new Robot("John", 80, new byte[] { 10, 0, 10 }));
+                robots.Add(new Robot("Josh", 600, new byte[] { 0, 50, 10 }));
+                
+                // имеем список где каждый элемент объект класса Robot
+
+                foreach (Robot obj in robots)
+                {
+                    Console.WriteLine(obj.Name);
+                }
+
             }
         }
     }
