@@ -76,7 +76,7 @@ using System.Text;
             //Robot.Print(); // статический метод
 
 
-            //Операторы is и as. Массив указателей
+            //hghОператоры is и as. Массив указателей
 
             List <Killer> robots = new List<Killer>(); // лист
 

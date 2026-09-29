@@ -33,7 +33,9 @@ namespace C_
 
         public override void PrintValues()
         {
-            base.PrintValues(); // сначало выполняем функцию родителя, потом выполняем свой код (необязательно)
+            //base.PrintValues(); // сначало выполняем функцию родителя, потом выполняем свой код (необязательно)
+            Console.WriteLine(this.Name + " weight: " + this.Weight + ". ");
+            
 
             Console.WriteLine("Health: " + this.Health);
         } 
