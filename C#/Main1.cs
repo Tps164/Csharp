@@ -20,7 +20,8 @@ namespace C_
             //task7.task7Main();
             //task8.task8Main();
             //task9.task9Main();
-            WalletMain.walletMain();
+            //WalletMain.walletMain();
+            ProductPackMain.ProductPackacgeMain();
 
         }
 
