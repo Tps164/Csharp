@@ -10,8 +10,8 @@ namespace C_
         {
             try
             {
-                AssaultMech bot1 = new AssaultMech();
-                TankBot bot2 = new AssaultMech(); // не создал конструкторов, и забыл про логику isAlive
+                AssaultMech bot1 = new AssaultMech("Штурмович", 120, 120, 20);
+                TankBot bot2 = new TankBot("Танк", 150, 150, 15); // не создал конструкторов, и забыл про логику isAlive
 
                 Arena.StartBattle(bot1, bot2);
 

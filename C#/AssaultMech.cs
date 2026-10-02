@@ -8,7 +8,7 @@ namespace C_
     {
         protected int shield = 30; // энергетический щит
 
-        public AssaultMech() : base(name, health, maxHealth, baseDamage) {}
+        public AssaultMech(string name, int health, int maxHealth, int baseDamage) : base(name, health, maxHealth, baseDamage) {}
 
         public override void TakeDamage(int incomingDamage)
         {
@@ -29,11 +29,12 @@ namespace C_
             
             if(proc > 80) // если вероятность больше 80, то наноситься крит урон
             {
-                enemy.GetIsAlive() -= critDamage;
+                enemy.TakeDamage(critDamage); // крит урон наносим
+                Console.WriteLine("Наносим критический урон");
                 return;
             }
             
-            enemy.GetHealth() -= this.baseDamage;
+            enemy.TakeDamage(this.baseDamage);
             return;
         }
         

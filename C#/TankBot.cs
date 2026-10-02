@@ -8,7 +8,7 @@ namespace C_
     {
         protected int armor = 10;
 
-        public TankBot() : base(name, health, maxHealth, baseDamage) {}
+        public TankBot(string name, int health, int maxHealth, int baseDamage) : base(name, health, maxHealth, baseDamage) {}
 
         public override void TakeDamage(int incomingDamage)
         {

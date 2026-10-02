@@ -24,7 +24,7 @@ namespace C_
             this.isAlive = true;
             //this.Armor = health / 2;
         }
-        
+
         public static void ShowArenaStats()
         {
             Console.WriteLine($"Всего боев сыграно: {totalfIFights}");
@@ -35,9 +35,10 @@ namespace C_
             this.health -= incomingDamage;
         }
 
-        public virtual void Attack(Robot enemy) {
+        public virtual void Attack(Robot enemy)
+        {
         }
-    
+
         public void Repair()
         {
             this.health += (this.maxHealth - this.health);
@@ -47,17 +48,26 @@ namespace C_
         {
             return this.name;
         }
-        
+
         public int GetHealth()
         {
             return this.health;
         }
 
-        public bool GetIsAlive(bool isAlive)
+        public bool GetIsAlive()
         {
             return this.isAlive;
+        }
+
+        public void SetIsAlive(bool isAlive)
+        {
+            // присваиваем новое значение полю
             this.isAlive = isAlive; // сеттер
         }
 
+        public void SetHealth(int health)
+        {
+            this.health = health;
+        }
     }
 }
