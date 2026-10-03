@@ -12,7 +12,10 @@ namespace C_
 
         public override void TakeDamage(int incomingDamage)
         {
-            this.health -= (incomingDamage - armor);
+            int realDamage = incomingDamage - armor;
+            if (realDamage < 1) realDamage = 1; // танк всегда получает хотя бы 1 урона
+
+            base.TakeDamage(realDamage); // передаем уменьшенный урон родителю
         }
 
 

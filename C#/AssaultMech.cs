@@ -12,6 +12,24 @@ namespace C_
 
         public override void TakeDamage(int incomingDamage)
         {
+            if (shield > 0)
+            {
+                if (incomingDamage >= shield)
+                {
+                    int leftloverDamage = incomingDamage - shield; // остаток урона после пробития щита
+                    shield = 0;
+                    base.TakeDamage(leftloverDamage); // наносим остаток урона в здоровье через родителя
+                }
+                else
+                {
+                    shield -= incomingDamage; // щит полностью поглотил урон
+                }
+            }
+            else
+            {
+                base.TakeDamage(incomingDamage); // щита нет, урон идет в здоровье
+            }
+
             if(shield < incomingDamage)
             {
                 this.health -= (this.shield - incomingDamage);

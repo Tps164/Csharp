@@ -32,10 +32,18 @@ namespace C_
 
         public virtual void TakeDamage(int incomingDamage)
         {
+
             this.health -= incomingDamage;
+        
+            if(this.health <= 0)
+            {
+                this.health = 0;
+                this.isAlive = false; // робот погиб
+            }
+        
         }
 
-        public virtual void Attack(Robot enemy)
+        public virtual void Attack(Robots enemy)
         {
         }
 

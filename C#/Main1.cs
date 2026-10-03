@@ -21,8 +21,9 @@ namespace C_
             //task8.task8Main();
             //task9.task9Main();
             //WalletMain.walletMain();
-            ProductPackMain.ProductPackacgeMain();
+            //ProductPackMain.ProductPackacgeMain();
 
+            RobotsMain.RobotMain();
         }
 
     }
