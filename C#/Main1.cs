@@ -23,7 +23,8 @@ namespace C_
             //WalletMain.walletMain();
             //ProductPackMain.ProductPackacgeMain();
 
-            RobotsMain.RobotMain();
+            //RobotsMain.RobotMain();
+            BattleManager.StartBattle();
         }
 
     }

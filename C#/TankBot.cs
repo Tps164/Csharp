@@ -8,7 +8,11 @@ namespace C_
     {
         protected int armor = 10;
 
-        public TankBot(string name, int health, int maxHealth, int baseDamage) : base(name, health, maxHealth, baseDamage) {}
+        // Принимаем только имя и координаты, а в base передаем фиксированные статы танка!
+        public TankBot(string name, int x, int y)
+            : base(name, health: 150, maxHealth: 150, baseDamage: 15, x, y, movementRange: 1, attackRange: 1)
+        {
+        }
 
         public override void TakeDamage(int incomingDamage)
         {

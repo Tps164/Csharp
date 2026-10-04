@@ -8,7 +8,7 @@ namespace C_
     {
         protected int shield = 30; // энергетический щит
 
-        public AssaultMech(string name, int health, int maxHealth, int baseDamage) : base(name, health, maxHealth, baseDamage) {}
+        public AssaultMech(string name, int health, int maxHealth, int baseDamage, int x, int y, int movementRange, int attackRange) : base(name, health, maxHealth, baseDamage, x, y, movementRange, attackRange) {}
 
         public override void TakeDamage(int incomingDamage)
         {

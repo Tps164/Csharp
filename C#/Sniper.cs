@@ -6,8 +6,9 @@ namespace C_
 {
     internal class Sniper : Robots
     {
-        public Sniper(string name, int health, int maxHealth, int baseDamage, int x, int y, int movementRange, int attackRange) 
-            : base(name, health, maxHealth, baseDamage, x, y, movementRange, attackRange) {
+        public Sniper(string name, int x, int y)
+            : base(name, health: 70, maxHealth: 70, baseDamage: 120, x, y, movementRange: 1, attackRange: 1)
+        {
 
             this.health = 10;
             if (attackRange <= 1)
