@@ -7,6 +7,7 @@ namespace C_
     internal class Player : Entity
     {
         protected int gold;
+        protected bool isAlive = true;
 
         // инквентарь игрока
         public List<Item> inventory = new List<Item>(); // че должно быть в круглых скобках?
