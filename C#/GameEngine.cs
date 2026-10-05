@@ -6,6 +6,10 @@ namespace C_
 {
     internal class GameEngine
     {
-        while()
+        public void StartGame()
+        {
+            while()
+
+        }
     }
 }

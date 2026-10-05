@@ -4,7 +4,14 @@ using System.Text;
 
 namespace C_
 {
-    internal class Monster
+    internal class Monster : Entity
     {
+        public Monster(string name, int health, int maxHealth, int damage, int x, int y) : base(name, health, maxHealth, damage, x, y)
+        {
+        }
+
+
+        public override void Attack() { }
+        public override void Move() { }
     }
 }

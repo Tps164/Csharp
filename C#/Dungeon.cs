@@ -7,46 +7,63 @@ namespace C_
 {
     internal class Dungeon
     {
-        Random random = new Random();
-
+        // Карта и список сущностей
         char[,] map = new char[10, 10]; // игровая карта
-
-        // в C# нету foreach?
-        for(int i = 0; i < 10; i++) {
-            map[i] = 'x';
-        }
-
-        object arr[5] = { };
-
-
-        arr[0] = Player P = new Player();
-        arr[1] = Goblin G = new Goblin();
-        arr[2] = Orc O = new Orc();
-
-        arr[3] = Item I = new Item();
-        arr[4] = int E; // exit (return;)
-
+        public List<Entity> entities = new List<Entity>();
+        public Item chest;
 
         
-        //for(int i = 0; i < 5; i++) {
-        for(int j = 0; i < 5; j++) {    
-            protected int x = random.Next(0, 11);
-            protected int y = random.Next(0, 11);
+        
+        
+        public void GenerateMap()
+        {
+            Random random = new Random();
 
-            map[this.x, this.y] = null; // освобождаем
-            map[this.x, this.y] = arr[j]; // задаем
-    
+
+            // в C# есть foreach
+
+
+            for (int i = 0; i < 10; i++) {
+                for (int j = 0; j < 10; j++)
+                {
+                    map[i, j] = '.';
+                }
+            }
+
+            Player player = new Player("Герой", 100, 20, 10, random.Next(0,10), random.Next(0,10));
+            Goblin goblin = new Goblin("Гоблин", 50, 10, 10, random.Next(0, 10), random.Next(0, 10));
+            Orc orc = new Orc("Орк", 120, 25, 10, random.Next(0, 10), random.Next(0, 10));
+
+            // добавляем их в общий список сущностей
+            entities.Add(player);
+            entities.Add(goblin);
+            entities.Add(orc);
+
+            // отмечаем их на карте буквами
+            map[player.GetX(), player.GetY()] = 'P';
+            map[goblin.GetX(), goblin.GetY()] = 'G';
+            map[orc.GetX(), orc.GetY()] = 'O';
+
+            // выход из подземелья (E) и сундук (I) тоже можно раскидать рандомно
+            map[random.Next(0, 10), random.Next(0, 10)] = 'E';
+            map[random.Next(0, 10), random.Next(0, 10)] = 'I';
+
+            
+
         }
-        //}
-
-    //public void EnterI()
-    //{
-    //    char vvod = Console.ReadLine();
-    //    if(vvod == 'I') { 
-
-    //    } 
-    //}
-
-    map[,]
+        
+        
+        // метод для отрисовки карты в консоли
+        public void DrawMap()
+        {
+            for(int i = 0; i < 10; i++)
+            {
+                for(int j = 0; j < 10; j++)
+                {
+                    Console.WriteLine(map[i, j] + " ");
+                }
+                Console.WriteLine();
+            }
+        }        
     }
 }
