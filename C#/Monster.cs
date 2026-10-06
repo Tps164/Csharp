@@ -11,7 +11,10 @@ namespace C_
         }
 
 
-        public override void Attack() { }
+        public override void Attack(Entity target) {
+            target.SetHealth(damage);
+            Console.WriteLine($"Монстр нанес игроку {damage} урона!");
+        }
         public override void Move() { }
     }
 }

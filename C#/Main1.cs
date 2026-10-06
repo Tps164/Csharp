@@ -24,7 +24,9 @@ namespace C_
             //ProductPackMain.ProductPackacgeMain();
 
             //RobotsMain.RobotMain();
-            BattleManager.StartBattle();
+            //BattleManager.StartBattle();
+
+            MonsterVsPlayerGameMain.GameMain();
         }
 
     }

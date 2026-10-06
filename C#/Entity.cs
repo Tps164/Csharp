@@ -25,7 +25,6 @@ namespace C_
         
         } 
 
-        public abstract void Attack();
         public virtual void Move() {}
 
         // virtual - есть тело, наследник не обязан реализовывать / abstrart - нету тела (токо сигнатура), наследник обязан реализовать 
@@ -54,6 +53,8 @@ namespace C_
         {
             return isAlive;
         }
+
+        public abstract void Attack(Entity target);
 
 
     }
