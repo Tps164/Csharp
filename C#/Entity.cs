@@ -12,6 +12,8 @@ namespace C_
         protected int damage;
         protected int x;
         protected int y;
+        protected bool isAlive = true;
+
 
         public Entity(string name, int health, int maxHealth, int damage, int x, int y) {
             this.name = name;
@@ -27,6 +29,32 @@ namespace C_
         public virtual void Move() {}
 
         // virtual - есть тело, наследник не обязан реализовывать / abstrart - нету тела (токо сигнатура), наследник обязан реализовать 
-    
+
+        public int GetX()
+        {
+            return x;
+        }
+
+        public int GetY()
+        {
+            return y;
+        }
+
+        public int GetHealth()
+        {
+            return health;
+        }
+
+        public void SetHealth(int health)
+        {
+            this.health += health;
+        }
+
+        public bool GetIsAlive()
+        {
+            return isAlive;
+        }
+
+
     }
 }

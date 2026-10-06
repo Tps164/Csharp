@@ -2,11 +2,17 @@
 {
     internal class Item
     {
-        protected string name;
-        protected string type;
-        protected int power;
+        // почему public?
+        public string name;
+        public string type;
+        public int power;
 
-
+        public Item(string name, string type, int power)
+        {
+            this.name = name;
+            this.type = type;
+            this.power = power;
+        }
 
         //string name;
         //int weigth;
