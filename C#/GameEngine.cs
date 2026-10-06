@@ -59,6 +59,7 @@ namespace C_
                         break;
                 }
 
+<<<<<<< Updated upstream
 
                 if (xod == xod++) // добавить в кейсы ++xod, (проверка на ход игрока)
                 {
@@ -88,6 +89,9 @@ namespace C_
                 }
 
                 
+=======
+                // ОТАНОВИЛСЯ НА ИИ МОНСТРОВ
+>>>>>>> Stashed changes
 
                 //if (map[player.GetX(), player.GetY()] == '.')
                 //{
