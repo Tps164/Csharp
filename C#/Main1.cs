@@ -26,7 +26,8 @@ namespace C_
             //RobotsMain.RobotMain();
             //BattleManager.StartBattle();
 
-            MonsterVsPlayerGameMain.GameMain();
+            //MonsterVsPlayerGameMain.GameMain();
+            GearMain.GearMain1();
         }
 
     }

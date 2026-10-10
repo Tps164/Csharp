@@ -10,45 +10,54 @@ namespace C_
         {
             List<Gear> list = new List<Gear>();
 
-            foreach (Gear g in list)
+            for(int i = 0; i < 6; i++)
             {
 
                 Console.WriteLine("Введите имя: ");
                 string name = Console.ReadLine(); // есть сокращение для readline? (типо cw)
                 Console.WriteLine("Введите редкость: ");
-                int rarity = Convert.ToInt32(Console.ReadLine()); // чем отличается toint16 и 32, че использовать? с разными типами
+                int rarity = Convert.ToInt32(Console.ReadLine()); // toint16 - short, toint32 - int, toint64 - long
                 Console.WriteLine("Введите прочность: ");
                 int durability = Convert.ToInt32(Console.ReadLine());
 
                 list.Add(new Gear(name, rarity, durability));
             }
 
-            foreach (Gear g in list)
+            for(int i = list.Count - 1; i >= 0; i--) // никогда нельзя удалять эл-ты во время работы цикла
+            // идем от конца в начало
             {
-                if (g.GetDurability() <= 10)
+                if (list[i].GetDurability() <= 10)
                 {
-                    list.Remove(g); // что делает Remove, RemoveAt. Назови мне топ 100 методов, для работы, которые мне понадобяться
+                    list.RemoveAt(i); // Remove - удаляет конкретный объект(если знаем ссылку на него), удаляем эл-т по порядковому номеру(в цикле исп его)
                 }
 
             }
 
-            for (int i = 0; i < list.Count; i++)
+
+            if (list.Count == 0)
             {
-                int temp = list[0].GetRarity();
+                Console.WriteLine("Лист пуст");
+            }
+            else
+            {
 
-                if (temp < list[i + 1].GetRarity())
-                    temp = list[i + 1].GetRarity();
+                int maxRerity = list[0].GetRarity();
 
-                if(list.Count == 0)
+
+                foreach (Gear g in list)
                 {
-                    Console.WriteLine("Ивентарь пуст");
+                    if (maxRerity < g.GetRarity())
+                        maxRerity = g.GetRarity();
                 }
+
+                Console.WriteLine($"Самая высокая редкость: {maxRerity}");
+
             }
 
+            int countdurability = 0;
+            
             foreach (Gear g in list)
             {
-                int countdurability = 0;
-
                 countdurability += g.GetDurability();
             }
         }

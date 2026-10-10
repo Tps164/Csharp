@@ -8,7 +8,7 @@ namespace C_
     internal class Assassin : Fighter
     {
         Random random = new Random();
-        int probability = random.Next(0, 101);
+        //int probability = random.Next(0, 101);
 
 
         public Assassin(string name, int hp, int damage) : base(name, hp, damage)
@@ -18,10 +18,12 @@ namespace C_
 
             if (damage > 75)
                 this.damage = 75;
-
-
-
-            if()
         }
+
+        public override void Attack(Fighter target)
+        {
+
+        } // абстрактный метод
+
     }
 }
