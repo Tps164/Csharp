@@ -14,17 +14,17 @@ namespace C_
 
 
 
-        public Gear(string name, int rarity, int durability) // как сделать пользователю подсказку о то что нужно выбрать число(от и до)
+        public Gear(string name, int rarity, int durability) // как сделать проверку о том что нужно выбрать число(от и до)
         {
             this.name = name;
 
-            Console.WriteLine("Выберете редкость: ");
+            Console.WriteLine("Выберете редкость (от 1 до 5): ");
             int rarityvvod = Convert.ToInt16(Console.ReadLine());
-            if (rarity < 0 && rarity > 5)
+            if (rarity < 0 || rarity > 5)
             {
                 while (rarityvvod < 0 && rarityvvod > 5)
                 {
-                    Console.WriteLine("Выберете редкость: ");
+                    Console.WriteLine("Выберете редкость (от 0 до 5): ");
                     rarityvvod = Convert.ToInt16(Console.ReadLine());
                     if (rarityvvod < 0 && rarityvvod > 5)
                         continue;
@@ -32,6 +32,7 @@ namespace C_
 
                 this.rarity = rarity;
 
+                Console.WriteLine("Выберете прочность (от 0 до 100): ");
                 this.durability = durability;
 
             }

@@ -6,7 +6,7 @@ namespace C_
 {
     internal class GearMain
     {
-        public static void GearMain()
+        public static void GearMain1()
         {
             List<Gear> list = new List<Gear>();
 
