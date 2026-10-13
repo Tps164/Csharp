@@ -27,7 +27,9 @@ namespace C_
             //BattleManager.StartBattle();
 
             //MonsterVsPlayerGameMain.GameMain();
-            GearMain.GearMain1();
+            //GearMain.GearMain1();
+
+            BigOrSosed.BigSosedMain();
         }
 
     }

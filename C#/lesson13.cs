@@ -25,7 +25,7 @@ namespace C_
             Bot bot = new Bot("Bot", 800, new byte[] { 0, 0, 0 });
             //Bot.PrintValues(); // нельзя
 
-            Killer killer = new Killer("Killer", 1000, new byte[] { 0, 0, 10 }, 100);
+            Killer killer = new Killer("Killer", 1000, new byte[] { 0, 0, 10 }, 100, Type.Hero);
             killer.PrintValues();
             killer.Lazer();
 

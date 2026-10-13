@@ -4,6 +4,16 @@ using System.Text;
 
 namespace C_
 {
+    // перечесления
+    enum Type 
+    {
+        Enemy,
+        Hero,
+        Traitor
+    }
+    // Killer killer = new Killer("Killer", 1000, new byte[] { 0, 0, 10 }, 100, Type.Hero);
+
+
     internal class Killer : Robot // наследование, множественного наследования в C# нету
     {
         // он имеет все поля, аксессоры, конструкторы, методы,(либо protected что и класс Robot), которые имеют модификатор доступа, либо public, 
@@ -13,12 +23,16 @@ namespace C_
         // аксессор наследника 
         public int Health { get; set; }
 
+        public Type type;
+
+
         // конструтор наследника по умолчанию
         public Killer() {}
 
-        public Killer(string name, int weight, byte[] coordinates, int health) : base(name, weight, coordinates) // base - обращение к классу родителя, будут переданы в конструктор родителя
+        public Killer(string name, int weight, byte[] coordinates, int health, Type type) : base(name, weight, coordinates) // base - обращение к классу родителя, будут переданы в конструктор родителя
         {
             this.Health = health;
+            this.type = type;
             //base.PrintValues(); // обращаемся к род. классу, и берем у него класс PrintValues
         }
 
@@ -38,6 +52,9 @@ namespace C_
             
 
             Console.WriteLine("Health: " + this.Health);
+
+            if (this.type == Type.Hero)
+                Console.WriteLine("He is hero!");
         } 
 
         // метод наследника

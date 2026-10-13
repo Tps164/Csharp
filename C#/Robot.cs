@@ -133,6 +133,18 @@ namespace C_
             this.coordinates = coordinates;
         }
 
+        // перегрузка метода setValues()
+        public void setValues(string name)
+        {
+            this.name = name;
+        }
+
+        public void setValues(string name, int weight)
+        {
+            this.name = name;
+            this.weight = weight;
+        }
+
         // Виртуальные методы 
         // после модификатора доступа пишем virtual
         // можем переписывать функционал метода в классе наследника

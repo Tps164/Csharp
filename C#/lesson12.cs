@@ -80,10 +80,10 @@ using System.Text;
 
             List <Killer> robots = new List<Killer>(); // лист
 
-            robots.Add(new Killer("Alex", 400, new byte[] { 0, 0, 10 }, 100)); // элементы
-            robots.Add(new Killer("Bob", 800, new byte[] { 0, 110, 10 }, 100));
-            robots.Add(new Killer("John", 80, new byte[] { 10, 0, 10 }, 100));
-            robots.Add(new Killer("Josh", 600, new byte[] { 0, 50, 10 }, 100));
+            //robots.Add(new Killer("Alex", 400, new byte[] { 0, 0, 10 }, 100)); // элементы
+            //robots.Add(new Killer("Bob", 800, new byte[] { 0, 110, 10 }, 100));
+            //robots.Add(new Killer("John", 80, new byte[] { 10, 0, 10 }, 100));
+            //robots.Add(new Killer("Josh", 600, new byte[] { 0, 50, 10 }, 100));
 
             Robot newRobot = null;
 
