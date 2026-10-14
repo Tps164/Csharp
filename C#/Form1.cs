@@ -17,14 +17,14 @@ namespace C_
                 "Пятое",
             };
 
-            var list2 = new List<string>
-            {
-                "1",
-                "2",
-                "3",
-                "4",
-                "5",
-            };
+            //var list2 = new List<string>
+            //{
+            //    "1",
+            //    "2",
+            //    "3",
+            //    "4",
+            //    "5",
+            //};
 
             //Array.Reverse(array); // перевернет массив
             //Array.Sort(array); // сортирует по алфавиту
@@ -48,7 +48,16 @@ namespace C_
             //        newList.Add(line);
 
             // как делают щас(меньше кода) LINQ
-            var newList = list.Where(x => !x.Contains("П")); // добавляет в список, если в строке нету символа "П"
+            //var newList = list.Where(x => !x.Contains("П")); // добавляет в список, если в строке нету символа "П"
+            // фильтрация множества, (что мы хоти в этом списке видеть)
+
+            //var newList = list.Select(x => x.Contains("П")); // true / false
+            // Select - преоброзование, (с каждым эл-том из этого листа хотим что то сотворить)
+
+            //var newList = list.Select(x => $"{i++} {x}"); // нумерация строк будет
+
+            var newList = list.OrderByDescending(x => x.Contains("1")).ThenBy(x => x).Skip() // сортировка(тот же Sort)
+
 
             Console.WriteLine(string.Join("\n", newList)); // Join, склеивает все элементы в массиве/списке по определенному символу в большую строку
 
