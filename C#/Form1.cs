@@ -102,15 +102,15 @@ namespace C_
 
             // либо true/false
             // первое попавшиеся слово
-            list.First(x => x.Contains("нн").ToString(); // когда в массиве появиться шото с "нн" напиши мне
+            //list.First(x => x.Contains("нн").ToString(); // когда в массиве появиться шото с "нн" напиши мне
 
             // Хоть раз если попадется с "нн"
-            list.Any(x => x.Contains("нн").ToString(); // когда в массиве появиться шото с "нн" напиши мне
+            //list.Any(x => x.Contains("нн").ToString(); // когда в массиве появиться шото с "нн" напиши мне
 
             // чтобы все были с "нн"
-            var newlist = list.Where(x => x.Contains("a"); // когда в массиве появиться шото с "нн" напиши мне
+            //var newlist = list.Where(x => x.Contains("a"); // когда в массиве появиться шото с "нн" напиши мне
 
-            string.Join(Environment.NewLine, newlist); // 
+            //string.Join(Environment.NewLine, newlist);
         }
     }
 }

@@ -29,7 +29,9 @@ namespace C_
             //MonsterVsPlayerGameMain.GameMain();
             //GearMain.GearMain1();
 
-            BigOrSosed.BigSosedMain();
+            //BigOrSosed.BigSosedMain();
+
+            PlayerMain1.PlayerMain();
         }
 
     }
